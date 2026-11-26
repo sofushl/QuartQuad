@@ -6,13 +6,15 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static int *x;
-static int *y;
+typedef int coord[4];
+
+static int (*x)[4];
+static int (*y)[4];
 static char *c;
 
 struct runInfo {
-  int *x;
-  int *y;
+  int (*x)[4];
+  int (*y)[4];
   char *c;
 };
 
@@ -30,8 +32,14 @@ int setup(void) {
   ri.y = y;
   ri.c = c;
 
-  *x = 1;
-  *y = 2;
+  (*x)[0] = 4;
+  (*x)[1] = 4;
+  (*x)[2] = 4;
+  (*x)[3] = 4;
+  (*y)[0] = 0;
+  (*y)[1] = 1;
+  (*y)[2] = 2;
+  (*y)[3] = 3;
   *c = 't';
 
   return 0;

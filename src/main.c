@@ -14,7 +14,8 @@ int main() {
 
   setup();
 
-  char board[HEIGHT][WIDHT];
+  int board[HEIGHT][WIDHT];
+  int timer = 0;
 
   pid_t child_pid = fork();
   if (child_pid == 0) { // child
@@ -26,6 +27,11 @@ int main() {
       runBoard(board, ri);
 
       usleep(50000);
+      timer++;
+      if (timer > 50) {
+        move('y', 1, ri);
+        timer = 0;
+      }
     }
   }
   return 0;

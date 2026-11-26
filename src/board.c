@@ -5,17 +5,16 @@
 #define HEIGHT 20
 #define WIDHT 10
 
-void setBoard(char board[HEIGHT][WIDHT], struct runInfo ri) {
+void setBoard(int board[HEIGHT][WIDHT], struct runInfo ri) {
+
   for (int i = 0; i < HEIGHT; i++) {
-    for (int j = 0; j < WIDHT; j++) {
-      // printf("%d, %d, %d, %d\n", i, pos[0], j, pos[1]);
-      if (*(ri.y) == i && *(ri.x) == j) {
-        board[i][j] = 'O';
-      } else {
-        board[i][j] = ' ';
-      };
-    };
-  };
+    for (int j = 0; j < WIDHT; j++)
+      board[i][j] = 0;
+  }
+  for (int i = 0; i == 4; i++) {
+    printf("%i, \n", (*ri.y)[i]);
+    board[(*ri.y)[i]][(*ri.x)[i]] = 1;
+  }
 }
 
 void addChar(char added, char **p) {
@@ -32,15 +31,19 @@ void printline(char **p) {
   addChar('\n', p);
 }
 
-void showBoard(char board[HEIGHT][WIDHT]) {
-
+void showBoard(int board[HEIGHT][WIDHT]) {
   char *s = malloc(sizeof(char) * (WIDHT * 2 + 2) * (HEIGHT * 2 + 1) + 1);
   char *p = s;
+  char bspot;
   printline(&p);
   for (int i = 0; i < HEIGHT; i++) {
     addChar('|', &p);
     for (int j = 0; j < WIDHT; j++) {
-      addChar(board[i][j], &p);
+      if (board[i][j] == 1)
+        bspot = '0';
+      else
+        bspot = ' ';
+      addChar(bspot, &p);
       addChar('|', &p);
     };
     printline(&p);
@@ -50,7 +53,7 @@ void showBoard(char board[HEIGHT][WIDHT]) {
   fflush(stdout);
 }
 
-void runBoard(char board[HEIGHT][WIDHT], struct runInfo ri) {
+void runBoard(int board[HEIGHT][WIDHT], struct runInfo ri) {
   setBoard(board, ri);
   showBoard(board);
 }
