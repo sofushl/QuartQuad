@@ -3,10 +3,10 @@
 
 int move(char dir, int amount, RunInfo *ri) {
   if (dir == 'x') {
-    for (int i = 0; i == 4; i++)
+    for (int i = 0; i < 4; i++)
       (*ri).coords[i].x += amount;
   } else if (dir == 'y') {
-    for (int i = 0; i == 4; i++)
+    for (int i = 0; i < 4; i++)
       (*ri).coords[i].y += amount;
   }
   return 0;

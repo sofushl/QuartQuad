@@ -22,7 +22,7 @@ typedef struct {
   char c;
 } RunInfo;
 
-RunInfo setup() {
+RunInfo *setup() {
 
   RunInfo *ri = mmap(NULL, sizeof *ri, PROT_READ | PROT_WRITE,
                      MAP_SHARED | MAP_ANONYMOUS, -1, 0);
@@ -32,7 +32,7 @@ RunInfo setup() {
   }
   (*ri).c = 't';
 
-  return *ri;
+  return ri;
 }
 
 #endif /* runinfostruct  */

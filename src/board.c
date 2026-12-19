@@ -2,14 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void setBoard(RunInfo ri) {
+void setBoard(RunInfo *ri) {
 
   for (int i = 0; i < HEIGHT; i++) {
     for (int j = 0; j < WIDHT; j++)
-      ri.board[i][j] = 0;
+      ri->board[i][j] = 0;
   }
-  for (int i = 0; i == 4; i++) {
-    ri.board[(ri.coords[i]).y][(ri.coords[i]).x] = 1;
+  for (int i = 0; i < 4; i++) {
+    ri->board[(ri->coords[i]).y][(ri->coords[i]).x] = 1;
   }
 }
 
@@ -48,9 +48,10 @@ void showBoard(RunInfo ri) {
   fflush(stdout);
   printf("%s", s);
   fflush(stdout);
+  free(s);
 }
 
-void runBoard(RunInfo ri) {
+void runBoard(RunInfo *ri) {
   setBoard(ri);
-  showBoard(ri);
+  showBoard(*ri);
 }
