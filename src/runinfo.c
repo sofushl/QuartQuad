@@ -6,43 +6,33 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-typedef int coord[4];
+#define HEIGHT 20
+#define WIDHT 10
 
-static int (*x)[4];
-static int (*y)[4];
-static char *c;
+typedef struct {
+  int x;
+  int y;
+} Coord;
 
-struct runInfo {
-  int (*x)[4];
-  int (*y)[4];
-  char *c;
-};
+typedef struct {
+  Coord coords[4];
 
-static struct runInfo ri;
+  int board[HEIGHT][WIDHT];
 
-int setup(void) {
-  x = mmap(NULL, sizeof *x, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS,
-           -1, 0);
-  y = mmap(NULL, sizeof *y, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS,
-           -1, 0);
-  c = mmap(NULL, sizeof *c, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS,
-           -1, 0);
+  char c;
+} RunInfo;
 
-  ri.x = x;
-  ri.y = y;
-  ri.c = c;
+RunInfo setup() {
 
-  (*x)[0] = 4;
-  (*x)[1] = 4;
-  (*x)[2] = 4;
-  (*x)[3] = 4;
-  (*y)[0] = 0;
-  (*y)[1] = 1;
-  (*y)[2] = 2;
-  (*y)[3] = 3;
-  *c = 't';
+  RunInfo *ri = mmap(NULL, sizeof *ri, PROT_READ | PROT_WRITE,
+                     MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+  for (int i = 0; i < 4; i++) {
+    (*ri).coords[i].x = 4;
+    (*ri).coords[i].y = i;
+  }
+  (*ri).c = 't';
 
-  return 0;
+  return *ri;
 }
 
 #endif /* runinfostruct  */

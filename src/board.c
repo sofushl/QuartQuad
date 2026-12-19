@@ -2,18 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define HEIGHT 20
-#define WIDHT 10
-
-void setBoard(int board[HEIGHT][WIDHT], struct runInfo ri) {
+void setBoard(RunInfo ri) {
 
   for (int i = 0; i < HEIGHT; i++) {
     for (int j = 0; j < WIDHT; j++)
-      board[i][j] = 0;
+      ri.board[i][j] = 0;
   }
   for (int i = 0; i == 4; i++) {
-    printf("%i, \n", (*ri.y)[i]);
-    board[(*ri.y)[i]][(*ri.x)[i]] = 1;
+    ri.board[(ri.coords[i]).y][(ri.coords[i]).x] = 1;
   }
 }
 
@@ -31,7 +27,7 @@ void printline(char **p) {
   addChar('\n', p);
 }
 
-void showBoard(int board[HEIGHT][WIDHT]) {
+void showBoard(RunInfo ri) {
   char *s = malloc(sizeof(char) * (WIDHT * 2 + 2) * (HEIGHT * 2 + 1) + 1);
   char *p = s;
   char bspot;
@@ -39,7 +35,7 @@ void showBoard(int board[HEIGHT][WIDHT]) {
   for (int i = 0; i < HEIGHT; i++) {
     addChar('|', &p);
     for (int j = 0; j < WIDHT; j++) {
-      if (board[i][j] == 1)
+      if (ri.board[i][j] == 1)
         bspot = '0';
       else
         bspot = ' ';
@@ -48,12 +44,13 @@ void showBoard(int board[HEIGHT][WIDHT]) {
     };
     printline(&p);
   };
+  s[(WIDHT * 2 + 2) * (HEIGHT * 2 + 1)] = '\0';
   fflush(stdout);
   printf("%s", s);
   fflush(stdout);
 }
 
-void runBoard(int board[HEIGHT][WIDHT], struct runInfo ri) {
-  setBoard(board, ri);
-  showBoard(board);
+void runBoard(RunInfo ri) {
+  setBoard(ri);
+  showBoard(ri);
 }

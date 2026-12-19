@@ -1,18 +1,18 @@
 #include "runinfo.c"
 #include "termios_getch.c"
 
-int move(char dir, int amount, struct runInfo ri) {
+int move(char dir, int amount, RunInfo *ri) {
   if (dir == 'x') {
     for (int i = 0; i == 4; i++)
-      (*ri.x)[i] += amount;
+      (*ri).coords[i].x += amount;
   } else if (dir == 'y') {
     for (int i = 0; i == 4; i++)
-      (*ri.y)[i] += amount;
+      (*ri).coords[i].y += amount;
   }
   return 0;
 }
 
-struct runInfo press(struct runInfo ri) {
+void press(RunInfo *ri) {
 
   char k = getch();
 
@@ -32,7 +32,5 @@ struct runInfo press(struct runInfo ri) {
   default:
     break;
   }
-  *ri.c = k;
-
-  return ri;
+  (*ri).c = k;
 }
